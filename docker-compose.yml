@@ -1,0 +1,22 @@
+services:
+  postgres_dw:
+    image: postgres:16-alpine
+    container_name: dc_telemetry_postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Menyimpan data secara permanen meskipun container dimatikan
+      - pg_telemetry_data:/var/lib/postgresql/data
+      # Otomatis menjalankan ddl_schema.sql saat inisialisasi pertama kali
+      - ./sql/ddl_schema.sql:/docker-entrypoint-initdb.d/01_init_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_telemetry_data:

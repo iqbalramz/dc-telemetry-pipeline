@@ -1,0 +1,21 @@
+# Lingkungan Virtual Python & Cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Variabel Lingkungan & Rahasia Kredensial
+.env
+
+# Data Log Lokal & Volume Docker
+data/raw/*.json
+data/processed/*.json
+postgres_data/
+
+# Konfigurasi IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
